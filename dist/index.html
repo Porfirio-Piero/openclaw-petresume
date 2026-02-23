@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PetResume - Create Professional Pet Profiles</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Nunito', sans-serif; background: #FFF5F7; }
+        .paw-pattern {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cg fill='%23FFB6C1' fill-opacity='0.15'%3E%3Cpath d='M20 30c-2 0-4-2-4-4s2-4 4-4 4 2 4 4-2 4-4 4zm8-8c-1.5 0-3-1.5-3-3s1.5-3 3-3 3 1.5 3 3-1.5 3-3 3zm10 0c-1.5 0-3-1.5-3-3s1.5-3 3-3 3 1.5 3 3-1.5 3-3 3zm8 8c-2 0-4-2-4-4s2-4 4-4 4 2 4 4-2 4-4 4zm-13 6c-3 0-5 3-5 7 0 4 2.5 7 5 7s5-3 5-7c0-4-2-7-5-7z'/%3E%3C/g%3E%3C/svg%3E");
+        }
+        .template-card { background: white; border-radius: 20px; box-shadow: 0 4px 20px rgba(255, 182, 193, 0.3); }
+        .input-field { border: 2px solid #FFE5F0; border-radius: 12px; padding: 12px 16px; transition: all 0.3s ease; }
+        .input-field:focus { border-color: #FFB6C1; outline: none; box-shadow: 0 0 0 3px rgba(255, 182, 193, 0.2); }
+        .btn-primary { background: linear-gradient(135deg, #FFB6C1 0%, #FF8FAB 100%); border-radius: 25px; padding: 12px 32px; color: white; font-weight: 600; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(255, 182, 193, 0.4); }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(255, 182, 193, 0.5); }
+        .tab-btn { padding: 12px 24px; border-radius: 20px; font-weight: 600; transition: all 0.3s ease; }
+        .tab-btn.active { background: #FFB6C1; color: white; }
+        .tab-btn:not(.active) { background: white; color: #666; }
+        .tab-btn:not(.active):hover { background: #FFE5F0; }
+        .trait-btn { padding: 6px 12px; border-radius: 20px; font-size: 14px; font-weight: 500; transition: all 0.2s; }
+        .trait-btn.active { background: #FFB6C1; color: white; }
+        .trait-btn:not(.active) { background: #f3f4f6; color: #666; }
+        .trait-btn:not(.active):hover { background: #FFE5F0; }
+        .skill-btn { padding: 6px 12px; border-radius: 20px; font-size: 14px; font-weight: 500; transition: all 0.2s; }
+        .skill-btn.active { background: #60A5FA; color: white; }
+        .skill-btn:not(.active) { background: #f3f4f6; color: #666; }
+        .skill-btn:not(.active):hover { background: #DBEAFE; }
+        @media print { .no-print { display: none !important; } }
+    </style>
+</head>
+<body class="paw-pattern min-h-screen">
+    <div class="max-w-6xl mx-auto py-8 px-4">
+        <!-- Header -->
+        <header class="text-center mb-8">
+            <div class="flex items-center justify-center gap-3 mb-2">
+                <svg class="w-8 h-8 text-pink-500" viewBox="0 0 24 24" fill="currentColor"><path d="M12 10c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm-5.5 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm11 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm8 8c-2 0-4-2-4-4s2-4 4-4 4 2 4 4-2 4-4 4zm-13 6c-3 0-5 3-5 7 0 4 2.5 7 5 7s5-3 5-7c0-4-2-7-5-7zm-6 0c-3 0-5 3-5 7 0 4 2.5 7 5 7s5-3 5-7c0-4-2-7-5-7z"/></svg>
+                <h1 class="text-4xl font-extrabold text-pink-500">PetResume</h1>
+                <svg class="w-8 h-8 text-pink-500" viewBox="0 0 24 24" fill="currentColor"><path d="M12 10c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm-5.5 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm11 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm8 8c-2 0-4-2-4-4s2-4 4-4 4 2 4 4-2 4-4 4zm-13 6c-3 0-5 3-5 7 0 4 2.5 7 5 7s5-3 5-7c0-4-2-7-5-7zm-6 0c-3 0-5 3-5 7 0 4 2.5 7 5 7s5-3 5-7c0-4-2-7-5-7z"/></svg>
+            </div>
+            <p class="text-gray-600 text-lg">Create the perfect profile for your furry friend! 🐾</p>
+        </header>
+
+        <!-- Tabs -->
+        <div class="flex justify-center gap-4 mb-8 flex-wrap no-print">
+            <button onclick="setTab('adoption')" id="tab-adoption" class="tab-btn active">🐕 Adoption Profile</button>
+            <button onclick="setTab('petsitter')" id="tab-petsitter" class="tab-btn">🏠 Pet-Sitter Profile</button>
+            <button onclick="setTab('influencer')" id="tab-influencer" class="tab-btn">📸 Influencer Bio</button>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-8">
+            <!-- Form -->
+            <div class="template-card p-6 no-print">
+                <h2 class="text-2xl font-bold text-gray-700 mb-6">🐾 Pet Details</h2>
+                
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-600 mb-2">Pet Photo</label>
+                        <input type="file" accept="image/*" onchange="handlePhoto(this)" class="input-field w-full file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-pink-100 file:text-pink-600">
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-600 mb-2">Name *</label>
+                            <input type="text" id="name" oninput="updateField('name', this.value)" placeholder="e.g., Bella" class="input-field w-full">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-600 mb-2">Pet Type</label>
+                            <select id="type" onchange="updateField('type', this.value)" class="input-field w-full">
+                                <option>Dog</option><option>Cat</option><option>Other</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-600 mb-2">Breed</label>
+                            <input type="text" id="breed" oninput="updateField('breed', this.value)" placeholder="e.g., Golden Retriever" class="input-field w-full">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-600 mb-2">Age</label>
+                            <input type="text" id="age" oninput="updateField('age', this.value)" placeholder="e.g., 2 years" class="input-field w-full">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-600 mb-2">Personality Traits</label>
+                        <div id="personality-tags" class="flex flex-wrap gap-2"></div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-600 mb-2">Special Skills</label>
+                        <div id="skills-tags" class="flex flex-wrap gap-2"></div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-600 mb-2">Bio / Description</label>
+                        <textarea id="bio" oninput="updateField('bio', this.value)" placeholder="Tell us about your pet..." rows="3" class="input-field w-full resize-none"></textarea>
+                    </div>
+
+                    <div id="influencer-fields" style="display:none">
+                        <label class="block text-sm font-semibold text-gray-600 mb-2">Instagram Handle</label>
+                        <input type="text" id="instagram" oninput="updateField('instagram', this.value)" placeholder="@yourpet" class="input-field w-full">
+                    </div>
+
+                    <div id="location-fields">
+                        <div class="mb-4">
+                            <label class="block text-sm font-semibold text-gray-600 mb-2">Location</label>
+                            <input type="text" id="location" oninput="updateField('location', this.value)" placeholder="e.g., New York, NY" class="input-field w-full">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-600 mb-2">Medical Notes</label>
+                            <textarea id="medical" oninput="updateField('medicalNotes', this.value)" placeholder="Vaccinations, medications, special needs..." rows="2" class="input-field w-full resize-none"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-600 mb-2">Owner Name</label>
+                            <input type="text" id="owner" oninput="updateField('ownerName', this.value)" placeholder="Your name" class="input-field w-full">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-600 mb-2">Contact Email</label>
+                            <input type="email" id="email" oninput="updateField('contactEmail', this.value)" placeholder="email@example.com" class="input-field w-full">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Preview -->
+            <div>
+                <div class="flex justify-between items-center mb-4 no-print">
+                    <h2 class="text-2xl font-bold text-gray-700">🐾 Preview</h2>
+                    <div class="flex gap-2">
+                        <button onclick="shareProfile()" class="px-4 py-2 bg-blue-400 text-white rounded-full font-semibold hover:bg-blue-500 transition-all">🔗 Share</button>
+                        <button onclick="exportPDF()" class="btn-primary">📄 Export PDF</button>
+                    </div>
+                </div>
+
+                <div id="resume-preview" class="template-card p-8 min-h-[600px] bg-gradient-to-br from-pink-50 to-pink-100">
+                    <!-- Preview content generated by JS -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const personalityOptions = ["Friendly", "Playful", "Calm", "Energetic", "Loyal", "Smart", "Curious", "Gentle", "Protective", "Affectionate", "Funny", "Brave", "Shy", "Social", "Independent"];
+        const skillOptions = ["Sit", "Stay", "Fetch", "High Five", "Roll Over", "Play Dead", "Speak", "Shake Hands", "Walk on Leash", "Potty Trained", "Crate Trained", "Good with Kids", "Good with Other Pets", "No Barking", "Trick Dog"];
+        
+        let activeTab = 'adoption';
+        let petData = { name: '', type: 'Dog', breed: '', age: '', personality: [], skills: [], medicalNotes: '', bio: '', instagram: '', location: '', ownerName: '', contactEmail: '', photoUrl: '' };
+
+        function init() {
+            renderTags();
+            updatePreview();
+            loadFromURL();
+        }
+
+        function renderTags() {
+            document.getElementById('personality-tags').innerHTML = personalityOptions.map(t => 
+                `<button onclick="toggleTrait('${t}')" class="trait-btn ${petData.personality.includes(t)?'active':''}">${t}</button>`
+            ).join('');
+            document.getElementById('skills-tags').innerHTML = skillOptions.map(s => 
+                `<button onclick="toggleSkill('${s}')" class="skill-btn ${petData.skills.includes(s)?'active':''}">${s}</button>`
+            ).join('');
+        }
+
+        function setTab(tab) {
+            activeTab = tab;
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById('tab-'+tab).classList.add('active');
+            
+            const inf = document.getElementById('influencer-fields');
+            const loc = document.getElementById('location-fields');
+            if(tab === 'influencer') { inf.style.display='block'; loc.style.display='none'; }
+            else { inf.style.display='none'; loc.style.display='block'; }
+            
+            const preview = document.getElementById('resume-preview');
+            preview.className = `template-card p-8 min-h-[600px] bg-gradient-to-br ${
+                tab==='adoption'?'from-pink-50 to-pink-100':
+                tab==='petsitter'?'from-blue-50 to-blue-100':
+                'from-purple-50 to-purple-100'
+            }`;
+            updatePreview();
+        }
+
+        function toggleTrait(t) {
+            petData.personality = petData.personality.includes(t)?
+                petData.personality.filter(x=>x!==t):[...petData.personality,t];
+            renderTags(); updatePreview();
+        }
+
+        function toggleSkill(s) {
+            petData.skills = petData.skills.includes(s)?
+                petData.skills.filter(x=>x!==s):[...petData.skills,s];
+            renderTags(); updatePreview();
+        }
+
+        function updateField(field, value) {
+            petData[field] = value;
+            updatePreview();
+        }
+
+        function handlePhoto(input) {
+            const file = input.files[0];
+            if(file) {
+                const reader = new FileReader();
+                reader.onload = e => { petData.photoUrl = e.target.result; updatePreview(); };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function updatePreview() {
+            const d = petData;
+            const photoHtml = d.photoUrl?`<div class="flex justify-center mb-6"><img src="${d.photoUrl}" class="w-40 h-40 object-cover rounded-full border-4 border-white shadow-lg"></div>`:'';
+            
+            const headerHtml = activeTab==='adoption'?`<div class="text-4xl mb-2">🏠</div><h3 class="text-xl font-bold text-pink-600">Adoption Profile</h3><p class="text-sm text-gray-500">Looking for a forever home</p>`:
+                activeTab==='petsitter'?`<div class="text-4xl mb-2">🐾</div><h3 class="text-xl font-bold text-blue-600">Pet-Sitter Profile</h3><p class="text-sm text-gray-500">Care instructions & info</p>`:
+                `<div class="text-4xl mb-2">📸</div><h3 class="text-xl font-bold text-purple-600">Pet Influencer Bio</h3><p class="text-sm text-gray-500">Social media star profile</p>`;
+
+            const personalityHtml = d.personality.length?`<div class="mb-6"><h4 class="font-bold text-gray-700 mb-3 text-center">Personality</h4><div class="flex flex-wrap justify-center gap-2">${d.personality.map(t=>`<span class="px-3 py-1 bg-pink-200 text-pink-800 rounded-full text-sm font-medium">${t}</span>`).join('')}</div></div>`:'';
+            
+            const skillsHtml = d.skills.length?`<div class="mb-6"><h4 class="font-bold text-gray-700 mb-3 text-center">Special Skills</h4><div class="flex flex-wrap justify-center gap-2">${d.skills.map(s=>`<span class="px-3 py-1 bg-blue-200 text-blue-800 rounded-full text-sm font-medium">✓ ${s}</span>`).join('')}</div></div>`:'';
+            
+            const bioHtml = d.bio?`<div class="mb-6 p-4 bg-white rounded-xl shadow-sm"><h4 class="font-bold text-gray-700 mb-2">About</h4><p class="text-gray-600">${d.bio}</p></div>`:'';
+            
+            const instaHtml = (activeTab==='influencer' && d.instagram)?`<div class="mb-6 p-4 bg-gradient-to-r from-purple-100 to-pink-100 rounded-xl text-center"><p class="text-2xl mb-1">📷</p><p class="font-bold text-purple-700">${d.instagram}</p><p class="text-sm text-gray-600">Follow my adventures!</p></div>`:'';
+            
+            const medHtml = ((activeTab==='adoption' || activeTab==='petsitter') && d.medicalNotes)?`<div class="mb-6 p-4 bg-yellow-50 rounded-xl"><h4 class="font-bold text-yellow-800 mb-2">🏥 Medical Notes</h4><p class="text-yellow-700 text-sm">${d.medicalNotes}</p></div>`:'';
+
+            const contactHtml = `<div class="mt-8 pt-6 border-t-2 border-dashed border-gray-300 text-center"><h4 class="font-bold text-gray-700 mb-3">Contact Information</h4>${d.ownerName?`<p class="text-gray-600">👤 ${d.ownerName}</p>`:''}${d.contactEmail?`<p class="text-gray-600">✉️ ${d.contactEmail}</p>`:''}${d.location?`<p class="text-gray-600">📍 ${d.location}</p>`:''}</div>`;
+
+            document.getElementById('resume-preview').innerHTML = `
+                <div class="text-center mb-6">${headerHtml}</div>
+                ${photoHtml}
+                <div class="text-center mb-6">
+                    <h2 class="text-3xl font-extrabold text-gray-800 mb-2">${d.name || "Your Pet's Name"}</h2>
+                    <p class="text-gray-600">${d.breed?d.breed+' • ':''}${d.age}</p>
+                </div>
+                ${bioHtml}${personalityHtml}${skillsHtml}${instaHtml}${medHtml}${contactHtml}
+                <div class="mt-8 text-center"><p class="text-sm text-gray-400">Made with 🐾 on PetResume</p></div>
+            `;
+        }
+
+        function exportPDF() {
+            window.print();
+        }
+
+        function shareProfile() {
+            const data = btoa(JSON.stringify({...petData, template: activeTab}));
+            const url = window.location.origin + '?profile=' + data;
+            navigator.clipboard.writeText(url);
+            alert('Shareable link copied to clipboard!');
+        }
+
+        function loadFromURL() {
+            const params = new URLSearchParams(window.location.search);
+            const profile = params.get('profile');
+            if(profile) {
+                try {
+                    const data = JSON.parse(atob(profile));
+                    petData = {...petData, ...data};
+                    if(data.template) setTab(data.template);
+                    document.getElementById('name').value = petData.name;
+                    document.getElementById('breed').value = petData.breed;
+                    document.getElementById('age').value = petData.age;
+                    document.getElementById('bio').value = petData.bio;
+                    document.getElementById('instagram').value = petData.instagram;
+                    document.getElementById('location').value = petData.location;
+                    document.getElementById('medical').value = petData.medicalNotes;
+                    document.getElementById('owner').value = petData.ownerName;
+                    document.getElementById('email').value = petData.contactEmail;
+                    renderTags();
+                    updatePreview();
+                } catch(e) {}
+            }
+        }
+
+        init();
+    </script>
+</body>
+</html>
